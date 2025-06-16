@@ -1,7 +1,7 @@
 # Dell-Latitude-7410-Hackintosh-OC
 OpenCore based EFI for Dell Latitude 7410
 
-![Dell-Latitude-7410-Hackintosh](https://github.com/ddang770/Dell-Latitude-7410-Hackintosh-OC/Screenshot.png)
+![Dell-Latitude-7410-Hackintosh](https://github.com/ddang770/Dell-Latitude-7410-Hackintosh-OC/blob/master/Screenshot.png)
 
 I am currently using macOS Sequoia 15.5!
 
