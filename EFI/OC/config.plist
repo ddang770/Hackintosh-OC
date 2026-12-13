@@ -110,6 +110,30 @@
 				<key>Path</key>
 				<string>SSDT-GPRW.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Dell ACOS/ACSE OS flag for macOS</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-ACOS-ACSE.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Comet Lake SPI controller compatibility</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-XSPI.aml</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Titan Ridge Thunderbolt 3 hotplug on RP05</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-TB3HP.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array>
@@ -659,6 +683,10 @@
 		<dict>
 			<key>PciRoot(0x0)/Pci(0x2,0x0)</key>
 			<dict>
+				<key>AAPL,GfxYTile</key>
+				<data>
+				AQAAAA==
+				</data>
 				<key>AAPL,ig-platform-id</key>
 				<data>
 				AACbPg==
@@ -685,11 +713,35 @@
 				</data>
 				<key>framebuffer-con1-type</key>
 				<data>
+				AAQAAA==
+				</data>
+				<key>framebuffer-con1-alldata</key>
+				<data>
+				AQUJAAAEAACHAQAA
+				</data>
+				<key>framebuffer-con2-enable</key>
+				<data>
+				AQAAAA==
+				</data>
+				<key>framebuffer-con2-type</key>
+				<data>
 				AAgAAA==
+				</data>
+				<key>framebuffer-con2-alldata</key>
+				<data>
+				AgQKAAAIAACHAQAA
 				</data>
 				<key>enable-backlight-registers-fix</key>
 				<data>
 				AQAAAA==
+				</data>
+				<key>enable-backlight-smoother</key>
+				<data>
+				AQAAAA==
+				</data>
+				<key>backlight-smoother-lowerbound</key>
+				<data>
+				BQAAAA==
 				</data>
 				<key>rps-control</key>
 				<data>
@@ -699,12 +751,61 @@
 				<data>
 				AQAAAA==
 				</data>
+				<key>hda-gfx</key>
+				<string>onboard-1</string>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x1F,0x3)</key>
 			<dict>
 				<key>layout-id</key>
 				<data>
 				IQAAAA==
+				</data>
+				<key>hda-gfx</key>
+				<string>onboard-1</string>
+				<key>alc-delay</key>
+				<integer>1000</integer>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
+				</data>
+			</dict>
+			<key>PciRoot(0x0)/Pci(0x14,0x0)</key>
+			<dict>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
+				</data>
+			</dict>
+			<key>PciRoot(0x0)/Pci(0x14,0x3)</key>
+			<dict>
+				<key>built-in</key>
+				<data>
+				AQ==
+				</data>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
+				</data>
+			</dict>
+			<key>PciRoot(0x0)/Pci(0x15,0x0)</key>
+			<dict>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
+				</data>
+			</dict>
+			<key>PciRoot(0x0)/Pci(0x15,0x1)</key>
+			<dict>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
+				</data>
+			</dict>
+			<key>PciRoot(0x0)/Pci(0x19,0x0)</key>
+			<dict>
+				<key>pci-aspm-default</key>
+				<data>
+				AwAAAA==
 				</data>
 			</dict>
 		</dict>
@@ -1153,7 +1254,7 @@
 				<key>BundlePath</key>
 				<string>itlwm.kext</string>
 				<key>Comment</key>
-				<string>Fallback Wi-Fi (disabled while ForbiddenItlwm is active)</string>
+				<string>Intel Wi-Fi 6 AX201 (use with HeliPort)</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -1169,9 +1270,27 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>AirportItlwm.kext</string>
+				<key>Comment</key>
+				<string>Official OpenIntelWireless AirportItlwm v2.3.0 (Sonoma) - Native Wi-Fi in Recovery &amp; macOS</string>
+				<key>Enabled</key>
+				<false/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AirportItlwm</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>ForbiddenItlwm.kext</string>
 				<key>Comment</key>
-				<string>Intel Wi-Fi 6 AX201 with AirDrop/AWDL &amp; Handoff (Sonoma 14.8.x)</string>
+				<string>Disabled (switched to stable itlwm + HeliPort)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1207,7 +1326,7 @@
 				<key>BundlePath</key>
 				<string>IntelBTPatcher.kext</string>
 				<key>Comment</key>
-				<string>Disabled (replaced by BTLEAdvFixup.kext for AirDrop)</string>
+				<string>Intel Bluetooth macOS patcher</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -1243,7 +1362,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup.kext</string>
 				<key>Comment</key>
-				<string>Bluetooth LE advertising fixup for AirDrop/Handoff (Sonoma, requires -btleadv)</string>
+				<string>Disabled (only for ForbiddenItlwm)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1300,7 +1419,7 @@
 			<key>AppleCpuPmCfgLock</key>
 			<false/>
 			<key>AppleXcpmCfgLock</key>
-			<true/>
+			<false/>
 			<key>AppleXcpmExtraMsrs</key>
 			<false/>
 			<key>AppleXcpmForceBoost</key>
@@ -1369,7 +1488,7 @@
 			<key>HibernateSkipsPicker</key>
 			<false/>
 			<key>HideAuxiliary</key>
-			<true/>
+			<false/>
 			<key>InstanceIdentifier</key>
 			<string></string>
 			<key>LauncherOption</key>
@@ -1396,9 +1515,9 @@
 		<key>Debug</key>
 		<dict>
 			<key>AppleDebug</key>
-			<false/>
+			<true/>
 			<key>ApplePanic</key>
-			<false/>
+			<true/>
 			<key>DisableWatchDog</key>
 			<true/>
 			<key>DisplayDelay</key>
@@ -1410,7 +1529,7 @@
 			<key>SysReport</key>
 			<false/>
 			<key>Target</key>
-			<integer>3</integer>
+			<integer>67</integer>
 		</dict>
 		<key>Entries</key>
 		<array/>
@@ -1534,7 +1653,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>keepsyms=1 debug=0x100 alcverbs=1 revpatch=sbvmm -btleadv</string>
+				<string>keepsyms=1 debug=0x100 alcverbs=1 revpatch=sbvmm -vi2c-force-polling itlwm_cc=VN itlwm_he=1 -igfxblr igfxfw=2 igfxonln=1 -igfxlspcon -btleadv -btleadvnodupfilter -btlfxa2dpcheck</string>
 				<key>csr-active-config</key>
 				<data>
 				AAAAAA==
@@ -1653,7 +1772,7 @@
 			<key>GlobalConnect</key>
 			<false/>
 			<key>HideVerbose</key>
-			<true/>
+			<false/>
 			<key>JumpstartHotPlug</key>
 			<false/>
 			<key>MinDate</key>
